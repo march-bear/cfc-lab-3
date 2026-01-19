@@ -5,7 +5,7 @@ services:
     networks:
       - factory-net
 
-  fog-node:
+  fog:
     build: ./fog
     container_name: cfc-lab-3-fog
     ports:
@@ -15,9 +15,6 @@ services:
   cloud:
     image: eclipse-mosquitto:2.0.22
     container_name: cfc-lab-3-broker
-    ports:
-      - "1883:1883"
-      - "9001:9001"
     volumes:
       - "./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf"
     networks:
