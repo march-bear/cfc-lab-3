@@ -1,0 +1,28 @@
+services:
+  edge:
+    build: ./sensor
+    container_name: cfc-lab-3-device
+    networks:
+      - factory-net
+
+  fog-node:
+    build: ./fog
+    container_name: cfc-lab-3-fog
+    ports:
+      - "1880:1880"
+    networks:
+      - factory-net
+  cloud:
+    image: eclipse-mosquitto:2.0.22
+    container_name: cfc-lab-3-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - "./broker/mosquitto.conf:/mosquitto/config/mosquitto.conf"
+    networks:
+      - factory-net
+
+networks:
+  factory-net:
+    driver: bridge
